@@ -3,6 +3,7 @@ import { reactions } from "./reactions";
 
 export const MAX_LIVES = 5;
 export const DAY_MS = 86_400_000;
+const FIRST_DAILY_DAY = Date.UTC(2026, 11, 20) / DAY_MS;
 
 export type RoundStatus = "playing" | "won" | "lost";
 export type GuessResult = "CORRECT" | "IN RANGE" | "OUT OF RANGE";
@@ -78,6 +79,10 @@ export function matchOrgans(raw: string, history: Guess[]): number[] {
 }
 
 export const utcDay = () => Math.floor(Date.now() / DAY_MS);
+
+export function dailyPatientNumber(day: number): number {
+  return Math.max(1, day - FIRST_DAILY_DAY + 1);
+}
 
 export function dailyTarget(day: number): number {
   // A step of 13 visits every entry in the 33-organ launch lineup before returning.

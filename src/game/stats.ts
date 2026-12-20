@@ -11,6 +11,7 @@ import organs from "../organs.json";
 import { discoverOrgan, readDiscoveries } from "./discoveries";
 
 const practicePrefix = "organ-guesser:practice-result:v1:";
+const practicePatientKey = "organ-guesser:practice-patients:v1";
 
 export type Result = { day: number; won: boolean; guesses: number };
 
@@ -69,6 +70,29 @@ function readPracticeRecord(key: string): PracticeRecord | undefined {
   } catch {
     // Ignore damaged entries.
   }
+}
+
+export function nextPracticePatientNumber(previous: number): number {
+  let next = previous + 1;
+  try {
+    const saved = Number(localStorage.getItem(practicePatientKey));
+    if (Number.isSafeInteger(saved) && saved > 0) {
+      next = Math.max(next, saved + 1);
+    } else {
+      let recordedRuns = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key?.startsWith(practicePrefix) && readPracticeRecord(key)) {
+          recordedRuns++;
+        }
+      }
+      next = Math.max(next, recordedRuns + 1);
+    }
+    localStorage.setItem(practicePatientKey, String(next));
+  } catch {
+    // Keep counting during this visit if browser storage is unavailable.
+  }
+  return next;
 }
 
 export function readStats() {

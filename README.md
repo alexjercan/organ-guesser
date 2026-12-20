@@ -1,6 +1,6 @@
 # Organ Guesser.io
 
-Guess the organ. Save the other guy.
+Guess the organ. Save the guy.
 
 A static daily game built with Webpack, TypeScript, HTML, and Tailwind CSS.
 The game data lives in `src/organs.json`. Its order also links each organ to

@@ -2,6 +2,7 @@ import "./style.css";
 import organs from "./organs.json";
 import {
   applyGuess,
+  dailyPatientNumber,
   dailyTarget,
   DAY_MS,
   loadDaily,
@@ -15,7 +16,7 @@ import {
   type Round,
 } from "./game";
 import { discoverOrgan } from "./game/discoveries";
-import { savePracticeRound } from "./game/stats";
+import { nextPracticePatientNumber, savePracticeRound } from "./game/stats";
 import { renderAnatomy } from "./ui/anatomy";
 import { setupAutocomplete } from "./ui/autocomplete";
 import { $ } from "./ui/dom";
@@ -24,6 +25,7 @@ import { closeResult, showResult } from "./ui/result";
 let round: Round | undefined;
 let daily: Round | undefined;
 let lastPractice: number | undefined;
+let practicePatientNumber = 0;
 const practicePage = document.body.dataset.mode === "practice";
 const { input, close: closeSuggestions } = setupAutocomplete(
   () => round,
@@ -130,6 +132,9 @@ function enterRound(state: Round, openSavedResult = true, focus = true) {
   $("game").classList.remove("hidden");
   $("roundLabel").textContent =
     state.day === null ? "Practice" : "Daily puzzle";
+  const patient =
+    state.day === null ? practicePatientNumber : dailyPatientNumber(state.day);
+  $("patientId").textContent = "Patient #" + String(patient).padStart(3, "0");
   setFeedback();
   input.value = "";
   closeSuggestions();
@@ -162,6 +167,7 @@ function startPractice(focus = true) {
   } catch {
     // The in-memory choice still prevents back-to-back repeats during this visit.
   }
+  practicePatientNumber = nextPracticePatientNumber(practicePatientNumber);
   enterRound(newRound(lastPractice), true, focus);
 }
 

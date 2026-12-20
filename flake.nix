@@ -25,7 +25,7 @@
               && !(builtins.elem (builtins.baseNameOf path) [ "node_modules" "dist" "result" ]);
           };
           nodejs = pkgs.nodejs_24;
-          npmDepsHash = "sha256-Wu6IntoH9b3hLr3V0yBOCjtJMfXiKm945HZmnNUhD78=";
+          npmDepsHash = "sha256-hjRJyLAWHceHIOxXmJBkQitToQaEqgD2ijVNzJOQ8ac=";
 
           installPhase = ''
             runHook preInstall

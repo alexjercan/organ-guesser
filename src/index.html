@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= practice ? "Practice | " : "" %>Organ Guesser.io</title>
+  </head>
+  <body data-mode="<%= practice ? 'practice' : 'daily' %>">
+    <main id="app" class="layout-c">
+      <header class="header">
+        <a
+          class="brand"
+          id="home"
+          href="<%= basePath %>"
+          aria-label="Organ Guesser.io home"
+        >
+          <div class="logo" aria-hidden="true">✚</div>
+          <span>organ<b>guesser</b><small>.io</small></span>
+        </a>
+        <nav
+          class="flex flex-wrap justify-end items-center gap-2"
+          aria-label="Main navigation"
+        >
+          <% if (practice) { %>
+          <a class="reset" href="<%= basePath %>">Daily</a>
+          <button id="newPatient" class="reset" type="button">
+            ↻ New patient
+          </button>
+          <% } else { %>
+          <a id="practiceNav" class="reset hidden" href="./practice/"
+            >Practice</a
+          >
+          <% } %>
+          <a class="reset" href="<%= basePath %>about.html">About</a>
+          <a
+            class="reset profile-link"
+            href="<%= basePath %>profile/<%= practice ? '#practice' : '' %>"
+            aria-label="Player stats"
+            title="Player stats"
+          >
+            <span class="profile-icon" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </header>
+
+      <% if (!practice) { %>
+      <section
+        id="welcome"
+        class="panel welcome"
+        aria-labelledby="welcomeTitle"
+      >
+        <div class="eyebrow">Daily puzzle</div>
+        <h1 id="welcomeTitle">Guess the organ. Save the <em>other</em> guy.</h1>
+        <h2>How to play</h2>
+        <ol>
+          <li>Use the price range to guess the mystery organ.</li>
+          <li>
+            A wrong guess <strong>in range</strong> narrows the price hint.
+          </li>
+          <li>
+            A guess <strong>out of range</strong> costs the patient an organ.
+          </li>
+        </ol>
+        <div class="flex flex-wrap gap-3">
+          <a id="start" class="primary" href="#daily">Start daily game</a>
+          <a class="reset" href="./practice/">Practice</a>
+        </div>
+        <p class="welcome-note">
+          A new puzzle starts at midnight UTC. Practice anytime.
+        </p>
+      </section>
+      <% } %>
+      <div id="game" class="game hidden">
+        <div class="intro">
+          <div>
+            <h1>Guess the organ. Save the <em>other</em> guy.</h1>
+          </div>
+          <span id="roundLabel" class="round-label"></span>
+        </div>
+        <div class="layout">
+          <section class="panel hint-panel">
+            <div class="hint-top">
+              <span class="eyebrow">Mystery organ · price hint</span>
+            </div>
+            <div class="range" id="range"></div>
+            <div
+              class="track"
+              role="img"
+              aria-label="Current hint on the full price range"
+            >
+              <div id="fill" class="fill"></div>
+            </div>
+            <div class="axis">
+              <span>$0</span><span>$50K</span><span>$100K</span
+              ><span>$150K</span><span>$200K</span>
+            </div>
+          </section>
+          <section class="panel guess-panel">
+            <div id="guessActive" class="guess-active">
+              <h2>What's your guess?</h2>
+              <div class="guess-form" id="guessForm">
+                <div class="autocomplete">
+                  <input
+                    id="guessInput"
+                    role="combobox"
+                    aria-label="Type an organ name"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="suggestions"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type an organ…"
+                    maxlength="60"
+                  />
+                  <div
+                    class="suggestions hidden"
+                    id="suggestions"
+                    role="listbox"
+                    aria-label="Matching organs"
+                  ></div>
+                </div>
+                <button class="primary" id="submitGuess" type="button">
+                  Guess ↵
+                </button>
+              </div>
+              <div
+                id="feedback"
+                class="feedback hidden"
+                aria-live="polite"
+              ></div>
+            </div>
+            <div
+              id="finishedActions"
+              class="finished-actions flex flex-wrap items-center gap-2 hidden"
+            >
+              <button id="showResult" class="reset" type="button">
+                View result
+              </button>
+              <% if (practice) { %>
+              <button id="playagain" class="primary" type="button">
+                Next patient ↻
+              </button>
+              <% } else { %>
+              <a class="primary" href="./practice/">Play practice</a>
+              <% } %>
+            </div>
+          </section>
+          <section class="panel bin-panel">
+            <div class="bin-header"><h2>Lost &amp; found</h2></div>
+            <div class="bin-scene">
+              <canvas
+                id="binCanvas"
+                width="420"
+                height="230"
+                role="img"
+                aria-label="Empty lost and found"
+              ></canvas>
+            </div>
+          </section>
+          <section class="panel history-panel">
+            <div class="history-head">
+              <h2>Guess history</h2>
+              <span id="historyCount">0 guesses</span>
+            </div>
+            <div
+              id="history"
+              class="history"
+              tabindex="0"
+              aria-label="Scrollable guess history"
+            ></div>
+          </section>
+          <aside class="panel patient">
+            <div class="patient-head">
+              <div>
+                <div class="eyebrow">Your unfortunate volunteer</div>
+                <div class="patient-id">Patient #001</div>
+              </div>
+            </div>
+            <div class="Vitals">
+              <div>
+                <div class="life-count" id="lifeCount"></div>
+                <div class="life-label">Mistakes left</div>
+              </div>
+              <div class="life-pips" id="pips"></div>
+            </div>
+            <div class="anatomy">
+              <div class="corner">ANATOMY / LIVE VIEW</div>
+              <canvas
+                id="body"
+                width="360"
+                height="445"
+                role="img"
+                aria-label="Cartoon human body whose organs disappear when you lose lives"
+              ></canvas>
+              <div class="removed" id="removed"></div>
+            </div>
+            <div
+              id="patientMessage"
+              class="patient-message idle"
+              aria-live="polite"
+            ></div>
+            <div id="monitor" class="monitor">
+              <div>
+                <small>HEART RATE</small>
+                <div class="bpm" id="bpm"></div>
+              </div>
+              <canvas
+                id="ecg"
+                width="245"
+                height="45"
+                aria-label="Simulated patient monitor"
+              ></canvas>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <footer class="footer">
+        <span>Fictional prices and cartoon anatomy. No real market data.</span>
+      </footer>
+
+      <dialog id="resultDialog" aria-labelledby="resultTitle">
+        <canvas id="resultConfetti" aria-hidden="true"></canvas>
+        <header class="result-header">
+          <form method="dialog">
+            <button
+              class="result-close"
+              type="submit"
+              aria-label="Close result"
+              autofocus
+            >
+              &times;
+            </button>
+          </form>
+          <div class="result-ecg">
+            <div><strong id="resultBpm"></strong> <small>BPM</small></div>
+            <canvas
+              id="resultEcg"
+              width="260"
+              height="52"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <p class="result-kicker" id="resultKicker"></p>
+          <h2 id="resultTitle"></h2>
+          <p class="result-quote" id="resultQuote"></p>
+        </header>
+        <div class="result-body">
+          <div class="result-answer">
+            <canvas
+              id="resultOrgan"
+              width="110"
+              height="100"
+              aria-hidden="true"
+            ></canvas>
+            <div>
+              <span>Mystery organ</span>
+              <strong id="resultAnswer"></strong>
+            </div>
+          </div>
+          <dl class="result-stats">
+            <div>
+              <dt>Guesses</dt>
+              <dd id="resultGuesses"></dd>
+            </div>
+            <div>
+              <dt>Mistakes</dt>
+              <dd>
+                <span id="resultMistakes"></span
+                ><small id="resultMistakeLimit"></small>
+              </dd>
+            </div>
+          </dl>
+          <ol
+            id="resultSequence"
+            class="result-sequence"
+            aria-label="Guess sequence"
+          ></ol>
+          <p id="nextPuzzle" class="result-next">
+            Next puzzle at midnight UTC.
+          </p>
+          <div class="result-actions">
+            <button id="shareResult" class="reset" type="button">
+              Share result
+            </button>
+            <% if (practice) { %>
+            <button id="practiceResult" class="primary" type="button">
+              Next patient ↻
+            </button>
+            <% } else { %>
+            <a class="primary" href="./practice/">Play practice ↻</a>
+            <% } %>
+          </div>
+          <p id="shareStatus" role="status" class="sr-only"></p>
+          <label id="shareFallback" class="result-share-fallback hidden">
+            Copy the result below.
+            <textarea id="shareText" rows="4" readonly></textarea>
+          </label>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

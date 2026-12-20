@@ -1,0 +1,233 @@
+[
+  {
+    "name": "Brain",
+    "price": 137,
+    "spread": 15,
+    "pos": [180, 45],
+    "aliases": []
+  },
+  {
+    "name": "Eye",
+    "price": 36,
+    "spread": 7,
+    "pos": [198, 65],
+    "aliases": ["eyes", "eyeball", "eyeballs"]
+  },
+  {
+    "name": "Heart",
+    "price": 91,
+    "spread": 12,
+    "pos": [184, 149],
+    "aliases": []
+  },
+  {
+    "name": "Lungs",
+    "price": 71,
+    "spread": 9,
+    "pos": [166, 137],
+    "aliases": ["lung"]
+  },
+  {
+    "name": "Liver",
+    "price": 113,
+    "spread": 10,
+    "pos": [153, 191],
+    "aliases": []
+  },
+  {
+    "name": "Kidney",
+    "price": 53,
+    "spread": 8,
+    "pos": [208, 211],
+    "aliases": ["kidneys"]
+  },
+  {
+    "name": "Stomach",
+    "price": 26,
+    "spread": 5,
+    "pos": [201, 182],
+    "aliases": []
+  },
+  {
+    "name": "Pancreas",
+    "price": 81,
+    "spread": 6,
+    "pos": [180, 207],
+    "aliases": []
+  },
+  {
+    "name": "Spleen",
+    "price": 16,
+    "spread": 5,
+    "pos": [218, 180],
+    "aliases": []
+  },
+  {
+    "name": "Intestine",
+    "price": 44,
+    "spread": 8,
+    "pos": [180, 241],
+    "aliases": ["intestines", "small intestine", "small intestines"]
+  },
+  {
+    "name": "Skin",
+    "price": 8,
+    "spread": 4,
+    "pos": [99, 215],
+    "aliases": []
+  },
+  {
+    "name": "Bone",
+    "price": 62,
+    "spread": 9,
+    "pos": [157, 337],
+    "aliases": ["bones"]
+  },
+  {
+    "name": "Gallbladder",
+    "price": 22,
+    "spread": 4,
+    "pos": [163, 199],
+    "aliases": ["gall bladder"]
+  },
+  {
+    "name": "Appendix",
+    "price": 5,
+    "spread": 2,
+    "pos": [150, 266],
+    "aliases": []
+  },
+  {
+    "name": "Thyroid",
+    "price": 47,
+    "spread": 7,
+    "pos": [180, 105],
+    "aliases": ["thyroid gland"]
+  },
+  {
+    "name": "Bladder",
+    "price": 30,
+    "spread": 5,
+    "pos": [180, 282],
+    "aliases": ["urinary bladder"]
+  },
+  {
+    "name": "Esophagus",
+    "price": 58,
+    "spread": 9,
+    "pos": [180, 123],
+    "aliases": ["oesophagus"]
+  },
+  {
+    "name": "Colon",
+    "price": 65,
+    "spread": 6,
+    "pos": [207, 237],
+    "aliases": ["large intestine", "large intestines"]
+  },
+  {
+    "name": "Ear",
+    "price": 19,
+    "spread": 4,
+    "pos": [139, 63],
+    "aliases": ["ears"]
+  },
+  {
+    "name": "Nose",
+    "price": 24,
+    "spread": 5,
+    "pos": [180, 70],
+    "aliases": []
+  },
+  {
+    "name": "Tongue",
+    "price": 33,
+    "spread": 6,
+    "pos": [180, 82],
+    "aliases": []
+  },
+  {
+    "name": "Trachea",
+    "price": 39,
+    "spread": 6,
+    "pos": [183, 118],
+    "aliases": ["windpipe"]
+  },
+  {
+    "name": "Adrenal gland",
+    "price": 49,
+    "spread": 8,
+    "pos": [143, 201],
+    "aliases": ["adrenals", "adrenal glands"]
+  },
+  {
+    "name": "Pituitary gland",
+    "price": 99,
+    "spread": 11,
+    "pos": [180, 58],
+    "aliases": ["pituitary"]
+  },
+  {
+    "name": "Pineal gland",
+    "price": 86,
+    "spread": 10,
+    "pos": [190, 42],
+    "aliases": ["pineal"]
+  },
+  {
+    "name": "Thymus",
+    "price": 76,
+    "spread": 10,
+    "pos": [180, 131],
+    "aliases": []
+  },
+  {
+    "name": "Salivary gland",
+    "price": 29,
+    "spread": 5,
+    "pos": [152, 81],
+    "aliases": ["salivary glands"]
+  },
+  {
+    "name": "Tonsils",
+    "price": 12,
+    "spread": 4,
+    "pos": [205, 87],
+    "aliases": ["tonsil"]
+  },
+  {
+    "name": "Diaphragm",
+    "price": 55,
+    "spread": 7,
+    "pos": [182, 173],
+    "aliases": []
+  },
+  {
+    "name": "Spinal cord",
+    "price": 165,
+    "spread": 15,
+    "pos": [180, 312],
+    "aliases": ["spinalcord"]
+  },
+  {
+    "name": "Lymph node",
+    "price": 10,
+    "spread": 3,
+    "pos": [118, 143],
+    "aliases": ["lymph nodes"]
+  },
+  {
+    "name": "Ureter",
+    "price": 41,
+    "spread": 6,
+    "pos": [217, 249],
+    "aliases": ["ureters"]
+  },
+  {
+    "name": "Rectum",
+    "price": 18,
+    "spread": 4,
+    "pos": [180, 263],
+    "aliases": []
+  }
+]

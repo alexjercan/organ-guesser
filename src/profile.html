@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Player Stats | Organ Guesser.io</title>
+  </head>
+  <body class="profile-page">
+    <main id="app" class="layout-c">
+      <header class="header">
+        <a class="brand" href="../" aria-label="Organ Guesser.io home">
+          <div class="logo" aria-hidden="true">&#10010;</div>
+          <span>organ<b>guesser</b><small>.io</small></span>
+        </a>
+        <nav
+          class="flex flex-wrap justify-end items-center gap-2"
+          aria-label="Main navigation"
+        >
+          <a class="reset" href="../">Daily</a>
+          <a class="reset" href="../practice/">Practice</a>
+          <a class="reset" href="../about.html">About</a>
+        </nav>
+      </header>
+      <h1 class="profile-title">Player stats</h1>
+      <div class="profile-dashboard">
+        <section class="profile-column" aria-labelledby="performanceTitle">
+          <div class="profile-heading">
+            <h2 id="performanceTitle">Performance</h2>
+            <div class="profile-modes" role="group" aria-label="Game mode">
+              <button
+                class="reset"
+                id="dailyStats"
+                type="button"
+                aria-pressed="true"
+                aria-controls="stats"
+              >
+                Daily
+              </button>
+              <button
+                class="reset"
+                id="practiceStats"
+                type="button"
+                aria-pressed="false"
+                aria-controls="stats"
+              >
+                Practice
+              </button>
+            </div>
+          </div>
+          <div id="stats" class="profile-performance">
+            <section
+              class="panel profile-section"
+              aria-label="Performance metrics"
+            >
+              <dl class="profile-metrics" id="metrics"></dl>
+            </section>
+            <section
+              class="panel profile-section"
+              aria-labelledby="guessDistributionTitle"
+            >
+              <h3 id="guessDistributionTitle">Guess distribution</h3>
+              <div id="guessDistribution"></div>
+            </section>
+            <section
+              class="panel profile-section"
+              aria-labelledby="rollingAverageTitle"
+            >
+              <h3 id="rollingAverageTitle">7-day average guesses</h3>
+              <p id="averageSummary"></p>
+              <canvas
+                id="averageChart"
+                width="640"
+                height="210"
+                role="img"
+                aria-label="7-day average guesses for wins"
+              ></canvas>
+            </section>
+          </div>
+        </section>
+
+        <section class="profile-column" aria-labelledby="encyclopediaTitle">
+          <div class="profile-heading">
+            <h2 id="encyclopediaTitle">Organ encyclopedia</h2>
+            <div class="collection-progress">
+              <span id="discoveryCount"></span>
+              <progress
+                id="discoveryProgress"
+                aria-label="Organ collection progress"
+              ></progress>
+            </div>
+          </div>
+          <div class="clinical-index">
+            <section class="organ-library" aria-labelledby="collectionTitle">
+              <h3 id="collectionTitle">Collection</h3>
+              <ul class="organ-list" id="organCollection"></ul>
+            </section>
+            <section
+              class="organ-inspector"
+              id="organInspector"
+              aria-labelledby="organName"
+            >
+              <div class="organ-heading" aria-live="polite">
+                <h3 id="organName">Undiscovered</h3>
+                <span id="organStatus">Locked</span>
+              </div>
+              <div class="organ-detail hidden" id="organDetail">
+                <div class="organ-specimen">
+                  <div class="organ-art">
+                    <canvas
+                      id="organArt"
+                      width="270"
+                      height="210"
+                      aria-hidden="true"
+                    ></canvas>
+                  </div>
+                  <div class="organ-price">
+                    <div class="eyebrow">Price range</div>
+                    <div id="organPrice"></div>
+                  </div>
+                  <dl
+                    class="profile-metrics organ-stats"
+                    aria-label="Stats for this organ"
+                  >
+                    <div>
+                      <dt>Times guessed</dt>
+                      <dd id="organGuessCount"></dd>
+                    </div>
+                    <div>
+                      <dt>Times as answer</dt>
+                      <dd id="organAnswerCount"></dd>
+                    </div>
+                    <div>
+                      <dt>Solved</dt>
+                      <dd id="organSolveCount"></dd>
+                    </div>
+                    <div>
+                      <dt>Lost with this answer</dt>
+                      <dd id="organLossCount"></dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="organ-location">
+                  <div class="eyebrow">Location on body</div>
+                  <canvas
+                    id="organMap"
+                    width="360"
+                    height="445"
+                    role="img"
+                  ></canvas>
+                </div>
+              </div>
+              <div class="organ-locked" id="organLocked">
+                <span aria-hidden="true">?</span>
+                <strong>Unknown organ</strong>
+                <p>
+                  Guess an organ to reveal its illustration, price range, and
+                  location.
+                </p>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

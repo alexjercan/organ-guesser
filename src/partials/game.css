@@ -1,0 +1,1123 @@
+:root {
+  --bg: #f4f3e8;
+  --paper: #fffdf6;
+  --ink: #29352f;
+  --muted: #758278;
+  --border: #d9ded0;
+  --accent: #eb664e;
+  --accent-dark: #b74a37;
+  --green: #417a5a;
+  --soft-green: #e5eee0;
+  --dark: #242f29;
+  --empty: #e5e6db;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px Arial,
+    Helvetica,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #eaa07e;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+#app {
+  max-width: 1120px;
+  padding: 24px 26px 28px;
+  margin: auto;
+}
+.header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -1.8px;
+}
+.brand b {
+  color: var(--accent);
+}
+.brand small {
+  font-size: 0.54em;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  transform: rotate(-8deg);
+  background: var(--accent);
+  border-radius: 11px;
+  color: white;
+  font-size: 25px;
+  letter-spacing: 0;
+  box-shadow: 0 3px #c34f3e;
+}
+.reset {
+  background: transparent;
+  border: 1px solid #c9cfc0;
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.reset:hover {
+  background: #e5e7db;
+}
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+.intro h1 {
+  font-size: clamp(28px, 4.2vw, 48px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.04;
+  margin: 0 0 7px;
+}
+.round-label {
+  color: var(--muted);
+  font: bold 11px monospace;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(295px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 23px;
+  box-shadow: 0 3px 0 #e7e8dc;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+}
+.hint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.range {
+  font-size: clamp(39px, 5.6vw, 74px);
+  font-weight: 950;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.range .dash {
+  font-weight: 300;
+  color: #a6afa1;
+}
+.track {
+  height: 17px;
+  border-radius: 100px;
+  background: #e6e9de;
+  position: relative;
+  margin: 25px 0 9px;
+  overflow: hidden;
+}
+.track:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(25% - 1px),
+    #d2d7ca calc(25% - 1px) 25%
+  );
+}
+.fill {
+  position: absolute;
+  height: 100%;
+  border-radius: 100px;
+  left: var(--left);
+  width: var(--width);
+  background: var(--accent);
+  transition:
+    left 0.35s ease,
+    width 0.35s ease;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font: 700 10px monospace;
+  color: #828c80;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 0 0 13px;
+}
+.guess-form {
+  display: flex;
+  gap: 8px;
+}
+.guess-form input {
+  width: 100%;
+  min-width: 0;
+  background: #f9f9ef;
+  border: 2px solid #cdd4c4;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+.guess-form input:focus {
+  border-color: var(--accent);
+  background: #fffaf0;
+  outline: none;
+}
+.guess-form input::placeholder {
+  color: #a1a99c;
+  font-weight: 500;
+}
+.primary {
+  padding: 14px 20px;
+  white-space: nowrap;
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 850;
+  box-shadow: 0 3px 0 #bc4e3a;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bc4e3a;
+}
+.primary:hover {
+  background: #df5943;
+}
+.primary:disabled {
+  opacity: 0.5;
+}
+.feedback {
+  margin-top: 15px;
+  border-left: 3px solid var(--border);
+  background: #f2f4e9;
+  border-radius: 3px 7px 7px 3px;
+  padding: 11px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 44px;
+}
+.feedback.bad {
+  background: #faeae2;
+  border-color: var(--accent);
+}
+.history-panel h2 {
+  margin-bottom: 3px;
+}
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.history-head span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.history {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow: auto;
+  margin-top: 11px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) max-content;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #e8ebdf;
+  padding: 11px 0;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row .num {
+  font: bold 11px monospace;
+  color: #899589;
+}
+.row strong {
+  font-size: 14px;
+  display: block;
+}
+.row .price {
+  font: 11px monospace;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.result {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+  padding: 6px 7px;
+  border-radius: 5px;
+  background: #e8eddf;
+  color: #49704e;
+}
+.result.bad {
+  background: #fae4db;
+  color: #a34835;
+}
+.result.win {
+  background: #dcecd6;
+  color: #457344;
+}
+.empty {
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.patient {
+  position: relative;
+  padding: 20px;
+  background: #f8f8ed;
+}
+.patient-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.patient-id {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  margin-top: 3px;
+}
+.Vitals {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+  background: #ebeede;
+  border: 1px solid #d6ddcd;
+  border-radius: 9px;
+}
+.life-count {
+  font-size: 29px;
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1;
+}
+.life-count small {
+  font: 700 12px Arial;
+  color: var(--muted);
+}
+.life-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.life-pips {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.pip {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: background 0.3s;
+}
+.pip.used {
+  background: #cdd2c1;
+}
+.anatomy {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 46%, #fcfaf0, #e8ebdc 85%);
+  border: 1px solid #d6ddcf;
+  border-radius: 12px;
+  margin: 13px 0 12px;
+  overflow: hidden;
+}
+.anatomy canvas {
+  width: 100%;
+  height: auto;
+  max-height: 405px;
+  display: block;
+  object-fit: contain;
+}
+.corner {
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  font: 700 10px monospace;
+  color: #819083;
+  letter-spacing: 0.6px;
+}
+.removed {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  font: 700 10px monospace;
+  color: #819083;
+}
+.patient-message {
+  font-size: 13px;
+  line-height: 1.35;
+  font-style: italic;
+  min-height: 35px;
+  color: #68776c;
+  text-align: center;
+  margin: 10px 0 12px;
+}
+.monitor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #344537;
+  background: #263a2e;
+  color: #a7e4ac;
+  border-radius: 9px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.monitor small {
+  font: 700 9px monospace;
+  letter-spacing: 1px;
+  display: block;
+  color: #86a88a;
+}
+.bpm {
+  font: 900 20px monospace;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.monitor canvas {
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  flex: 1;
+}
+.monitor.dead {
+  color: #ff887c;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 21px;
+  color: #8a9588;
+  font-size: 11px;
+}
+.hidden {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  #app {
+    padding: 17px 15px;
+  }
+  .header {
+    height: 45px;
+    margin-bottom: 20px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    align-items: start;
+  }
+  .round-label {
+    display: none;
+  }
+  .patient {
+    grid-row: 3;
+  }
+  .history-panel {
+    grid-row: 4;
+  }
+  .anatomy canvas {
+    max-height: 360px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .intro h1 {
+    letter-spacing: -1px;
+  }
+}
+@media (max-width: 420px) {
+  .brand {
+    font-size: 24px;
+  }
+  .brand .logo {
+    width: 33px;
+    height: 33px;
+    font-size: 22px;
+  }
+  .reset {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .guess-form {
+    gap: 7px;
+  }
+  .primary {
+    padding: 14px 12px;
+  }
+  .range {
+    font-size: clamp(34px, 10.6vw, 48px);
+  }
+  .axis {
+    font-size: 9px;
+  }
+  .footer {
+    line-height: 1.4;
+  }
+  .row {
+    gap: 7px;
+  }
+  .result {
+    font-size: 9px;
+  }
+}
+
+.autocomplete {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.autocomplete input {
+  display: block;
+}
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fffdf6;
+  border: 1px solid #cdd4c4;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px #29352f26;
+  max-height: 245px;
+  overflow: auto;
+  padding: 4px;
+}
+.suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 10px;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+}
+.suggestion:hover,
+.suggestion.active {
+  background: #fce5d8;
+  color: #a34835;
+}
+.suggestion .completion {
+  font-size: 10px;
+  color: #8b7a70;
+}
+.intro em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.life-pips {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.pip {
+  height: 10px;
+}
+.patient-message {
+  min-height: 0;
+  margin: 9px 0 12px;
+  padding: 9px 10px;
+  background: #fffdf6;
+  border: 1px solid #d6ddcf;
+  border-radius: 8px;
+}
+.answer-reveal {
+  background: #fce5d8;
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: #a34835;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.history {
+  max-height: 420px;
+}
+.intro h1 {
+  margin-bottom: 0;
+}
+.footer {
+  justify-content: flex-start;
+}
+.hint-top {
+  margin-bottom: 16px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "hint" "guess" "patient" "history";
+  gap: 14px;
+}
+.hint-panel {
+  grid-area: hint;
+  container-type: inline-size;
+}
+.guess-panel {
+  grid-area: guess;
+}
+.patient {
+  grid-area: patient;
+}
+.history-panel {
+  grid-area: history;
+}
+.panel {
+  min-width: 0;
+}
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.history-head {
+  flex: none;
+}
+.history {
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bdc9b9 transparent;
+}
+.history .row,
+.history .answer-reveal,
+.history .empty {
+  flex-shrink: 0;
+}
+.history:focus-visible {
+  outline: 2px solid #d8aa91;
+  outline-offset: 3px;
+}
+.hint-panel .range {
+  font-size: clamp(32px, 12cqw, 68px);
+}
+@media (max-width: 979px), (max-height: 639px) {
+  #app {
+    max-width: 740px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hint" "guess" "patient" "history";
+    grid-template-rows: auto;
+    align-items: start;
+  }
+  .history {
+    max-height: 350px;
+  }
+}
+@media (min-width: 980px) and (min-height: 640px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+  #app {
+    max-width: 1500px;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px 24px 12px;
+  }
+  .header {
+    height: 43px;
+    min-height: 43px;
+    margin-bottom: 12px;
+    flex: none;
+  }
+  .intro {
+    margin-bottom: 16px;
+    flex: none;
+  }
+  .intro h1 {
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.04;
+  }
+  .layout {
+    flex: 1;
+    min-height: 0;
+    gap: 14px;
+    align-items: stretch;
+  }
+  #app.layout-c {
+    max-width: 1430px;
+  }
+  .layout-c .layout {
+    grid-template-columns: minmax(275px, 0.95fr) minmax(300px, 1.07fr) minmax(
+        250px,
+        0.88fr
+      );
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "patient hint history" "patient guess history" "patient trail history";
+  }
+  .layout-c .patient {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "head" "health" "anatomy" "message" "monitor";
+  }
+  .layout-c .guess-panel,
+  .layout-c .hint-panel {
+    align-self: stretch;
+  }
+  .layout-c .guess-panel .suggestions {
+    max-height: 210px;
+  }
+  .layout-c .history-panel {
+    min-height: 0;
+  }
+
+  .panel {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+  .hint-top {
+    margin-bottom: 12px;
+  }
+  .track {
+    margin: 19px 0 8px;
+    height: 14px;
+  }
+  .guess-panel {
+    align-self: stretch;
+  }
+  .guess-panel h2 {
+    margin-bottom: 11px;
+  }
+  .guess-form input {
+    padding: 12px;
+    font-size: 16px;
+  }
+  .primary {
+    padding: 12px 15px;
+  }
+  .feedback {
+    margin-top: 9px;
+    min-height: 0;
+    padding: 7px 10px;
+  }
+  .history {
+    flex: 1;
+    max-height: none;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 8px;
+  }
+  .history .row {
+    padding: 10px 0;
+    gap: 6px;
+    grid-template-columns: 19px minmax(0, 1fr) max-content;
+  }
+  .history .row strong {
+    overflow-wrap: anywhere;
+  }
+  .patient {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "head" "health" "anatomy" "message" "monitor";
+    gap: 8px;
+    min-height: 0;
+  }
+  .patient-head {
+    grid-area: head;
+    margin: 0;
+  }
+  .Vitals {
+    grid-area: health;
+    padding: 8px 10px;
+  }
+  .anatomy {
+    grid-area: anatomy;
+    min-height: 0;
+    margin: 0;
+  }
+  .anatomy canvas {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    display: block;
+  }
+  .patient-message {
+    grid-area: message;
+    margin: 0;
+    min-height: 0;
+    padding: 7px 9px;
+  }
+  .monitor {
+    grid-area: monitor;
+    min-width: 0;
+    padding: 7px 10px;
+  }
+  .monitor canvas {
+    height: 31px;
+  }
+  .life-count {
+    font-size: 25px;
+  }
+  .patient-id {
+    font-size: 21px;
+  }
+  .footer {
+    flex: none;
+    margin-top: 10px;
+    font-size: 10px;
+  }
+}
+@media (min-width: 980px) and (min-height: 640px) and (max-height: 730px) {
+  #app {
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+  .header {
+    height: 39px;
+    min-height: 39px;
+    margin-bottom: 9px;
+  }
+  .intro {
+    margin-bottom: 11px;
+  }
+  .intro h1 {
+    font-size: 32px;
+  }
+  .panel {
+    padding: 12px 14px;
+  }
+  .layout {
+    gap: 10px;
+  }
+  .hint-top {
+    margin-bottom: 8px;
+  }
+  .hint-panel .range {
+    font-size: clamp(30px, 11cqw, 54px);
+  }
+  .track {
+    margin-top: 13px;
+  }
+  .patient {
+    gap: 6px;
+  }
+  .patient-id {
+    font-size: 19px;
+  }
+  .patient-message {
+    font-size: 12px;
+  }
+  .footer {
+    margin-top: 7px;
+  }
+}
+.patient-message {
+  box-sizing: border-box;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.patient-message.idle {
+  visibility: hidden;
+}
+.bin-panel {
+  grid-area: trail;
+  display: none;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.layout-c .bin-panel {
+  display: flex;
+}
+.bin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex: none;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.bin-header h2 {
+  margin: 0;
+  white-space: nowrap;
+}
+.bin-scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.bin-scene canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  display: block;
+}
+.guess-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.guess-active {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.guess-active.inactive {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (min-width: 980px) and (min-height: 640px) {
+  #app {
+    padding-top: 18px;
+  }
+  .header {
+    margin-bottom: 20px;
+  }
+  .intro {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 979px), (max-height: 639px) {
+  html,
+  body {
+    overflow: auto;
+  }
+  #app.layout-c {
+    max-width: 620px;
+    padding: 14px 14px 22px;
+  }
+  .layout-c .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hint" "guess" "patient" "history";
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .layout-c .bin-panel {
+    display: none;
+  }
+  .header {
+    height: 42px;
+    margin-bottom: 16px;
+  }
+  .intro {
+    margin-bottom: 15px;
+  }
+  .intro h1 {
+    font-size: clamp(28px, 6.6vw, 39px);
+    line-height: 1.04;
+  }
+  .panel {
+    padding: 15px;
+    border-radius: 13px;
+  }
+  .hint-top {
+    margin-bottom: 10px;
+  }
+  .hint-panel .range {
+    font-size: clamp(35px, 12cqw, 65px);
+  }
+  .track {
+    margin: 16px 0 7px;
+    height: 13px;
+  }
+  .guess-panel h2 {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+  .guess-form input {
+    font-size: 16px;
+    padding: 11px 11px;
+  }
+  .primary {
+    padding: 11px 12px;
+  }
+  .patient {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto auto 76px auto;
+    grid-template-areas: "head head" "anatomy health" "anatomy message" "anatomy monitor";
+    gap: 9px;
+  }
+  .patient-head {
+    grid-area: head;
+    margin: 0;
+  }
+  .patient-id {
+    font-size: 21px;
+  }
+  .Vitals {
+    grid-area: health;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .life-pips {
+    flex: 1 1 100%;
+    gap: 4px;
+  }
+  .life-count {
+    font-size: 25px;
+  }
+  .life-label {
+    font-size: 9px;
+  }
+  .anatomy {
+    grid-area: anatomy;
+    min-height: 0;
+    margin: 0;
+    display: block;
+  }
+  .anatomy canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+  }
+  .corner,
+  .removed {
+    font-size: 8px;
+  }
+  .corner {
+    top: 7px;
+    left: 6px;
+  }
+  .removed {
+    bottom: 7px;
+    right: 6px;
+  }
+  .patient-message {
+    grid-area: message;
+    height: 76px;
+    min-height: 76px;
+    max-height: 76px;
+    margin: 0;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .monitor {
+    grid-area: monitor;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
+    min-width: 0;
+  }
+  .monitor canvas {
+    flex: none;
+    height: 26px;
+  }
+  .bpm {
+    font-size: 19px;
+  }
+  .history {
+    max-height: 320px;
+  }
+  .history .row {
+    padding: 10px 0;
+  }
+  .footer {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 360px) {
+  #app.layout-c {
+    padding: 12px 10px 18px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .patient {
+    gap: 7px;
+  }
+  .patient-message {
+    font-size: 11px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .hint-panel .range {
+    font-size: clamp(32px, 11cqw, 44px);
+  }
+}
